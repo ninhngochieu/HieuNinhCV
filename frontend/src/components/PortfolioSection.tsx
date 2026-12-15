@@ -60,7 +60,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Experience */}
       <section className={styles.section} aria-labelledby="exp-heading">
-        <div className={styles.sectionLabel} id="exp-heading">Experience</div>
+        <h2 className={styles.sectionLabel} id="exp-heading">Experience</h2>
         <div className={styles.sectionBody}>
           {experience.map((exp, idx) => (
             <article key={idx} className={styles.entry}>
@@ -83,7 +83,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Tech Stack */}
       <section className={styles.section} aria-labelledby="tech-heading">
-        <div className={styles.sectionLabel} id="tech-heading">Tech Stack</div>
+        <h2 className={styles.sectionLabel} id="tech-heading">Tech Stack</h2>
         <div className={styles.sectionBody}>
           <div className={styles.skillGrid}>
             {skills.map(skill => (
@@ -102,7 +102,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Education */}
       <section className={styles.section} aria-labelledby="edu-heading">
-        <div className={styles.sectionLabel} id="edu-heading">Education</div>
+        <h2 className={styles.sectionLabel} id="edu-heading">Education</h2>
         <div className={styles.sectionBody}>
           {education.map((edu, idx) => (
             <article key={idx} className={styles.entry}>
@@ -120,7 +120,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Projects */}
       <section className={styles.section} aria-labelledby="proj-heading">
-        <div className={styles.sectionLabel} id="proj-heading">Projects</div>
+        <h2 className={styles.sectionLabel} id="proj-heading">Projects</h2>
         <div className={styles.sectionBody}>
           <div className={styles.projectGrid}>
             {projects.map((project, idx) => (
@@ -148,7 +148,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Contact */}
       <section className={styles.section} aria-labelledby="contact-heading">
-        <div className={styles.sectionLabel} id="contact-heading">Connect</div>
+        <h2 className={styles.sectionLabel} id="contact-heading">Connect</h2>
         <div className={styles.sectionBody}>
           <div className={styles.contactRow}>
             {bio.email && (

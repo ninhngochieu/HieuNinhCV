@@ -103,7 +103,31 @@ Folder *inventory* is enforced by `frontend/scripts/check-architecture.mjs`
 Evolving the structure means updating these allowlists deliberately, in the
 same change as the move (rules first, on purpose).
 
-## 6. Secrets and environment
+## 6. SEO
+
+Single-page static portfolio. Enforced by `check-architecture.mjs` rules
+R6–R10 (part of `npm run check` and CI):
+
+- **Metadata once, from `src/data/site.ts`.** `layout.tsx` declares
+  `metadataBase`, title, description, canonical (`/`), Open Graph and Twitter
+  card from `SITE_URL` / `SITE_TITLE` / `SITE_DESCRIPTION`. Bounds: title
+  10–60 chars, description 50–160 chars, URL an https origin with no path.
+  `page.tsx` must not redeclare metadata.
+- **Social image generated, not stored.** `app/opengraph-image.tsx` renders
+  the 1200×630 OG image at build time; no image binary in the repo.
+- **Crawl files are code.** `app/robots.ts` allows all agents and points at
+  the sitemap; `app/sitemap.ts` contains exactly the canonical URL. Both are
+  part of the R4 app inventory — deleting them fails the architecture test.
+- **JSON-LD derived from data.** `page.tsx` renders a schema.org `Person`
+  (name, jobTitle, email, url, sameAs, address, knowsAbout) built from
+  `portfolio.json`. Never hardcode person data in markup; edit the JSON.
+- **Headings:** exactly one `<h1>` in `src/`, levels never skip within a file
+  (`h1` → `h2` section titles → `h3` entries). Section titles are real `<h2>`
+  elements, not styled `<div>`s. (Going multi-page requires revisiting R8
+  deliberately — one h1 *per route* — together with R4.)
+- **External links:** every `target="_blank"` anchor carries `rel="noopener"`.
+
+## 7. Secrets and environment
 
 - Never commit `.env*` (gitignored; an `.env.example` with placeholder
   values is the only allowed exception) and never copy secret values into
@@ -112,7 +136,7 @@ same change as the move (rules first, on purpose).
 - This is a static export: every `NEXT_PUBLIC_*` value is baked into the
   public bundle. Nothing secret may ever go through env into this app.
 
-## 7. Deploy
+## 8. Deploy
 
 - Build from `frontend/Dockerfile` (static `out/` served by nginx on
   port 3000). Deployed image tag = **git short SHA, never `:latest`**
@@ -124,7 +148,7 @@ same change as the move (rules first, on purpose).
   `../kustomization.yaml`. Changing the cluster is outward-facing —
   confirm with the user first.
 
-## 8. Working discipline
+## 9. Working discipline
 
 - Trust code over docs: if README/AGENTS conflicts with the code, fix the
   docs in the same change.

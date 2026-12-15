@@ -54,7 +54,7 @@ jobs:
         with:
           context: frontend
           push: true
-          # Immutable tags only (RULES.md §7): short SHA + full SHA, never :latest.
+          # Immutable tags only (RULES.md §8): short SHA + full SHA, never :latest.
           tags: |
             ghcr.io/${{ github.repository }}:${{ steps.sha.outputs.short }}
             ghcr.io/${{ github.repository }}:${{ github.sha }}
