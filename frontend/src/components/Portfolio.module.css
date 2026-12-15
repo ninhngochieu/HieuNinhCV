@@ -34,9 +34,10 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  padding-bottom: clamp(3rem, 7vw, 6rem);
+  /* Same rhythm as .section below: one padding step per side of the rule,
+     no extra margin (margin + next section padding stacked into a huge gap). */
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid var(--line);
-  margin-bottom: clamp(3rem, 7vw, 6rem);
 }
 
 .heroName {
