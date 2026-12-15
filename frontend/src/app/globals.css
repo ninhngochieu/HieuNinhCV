@@ -15,6 +15,24 @@
 
   --card-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
   --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+/* Light theme — activated by the toggle (data-theme set pre-paint in layout.tsx). */
+:root[data-theme='light'] {
+  --bg: #faf7f0;
+  --fg: #1c1917;
+  --secondary: #57534e;
+  --accent: #b45309;
+  --line: rgba(28, 25, 23, 0.14);
+
+  --glass-bg: rgba(255, 255, 255, 0.6);
+  --glass-highlight: rgba(0, 0, 0, 0.04);
+
+  --card-shadow: 0 8px 32px 0 rgba(28, 25, 23, 0.08);
+
+  color-scheme: light;
 }
 
 * {
@@ -33,6 +51,7 @@ body {
 body {
   background: var(--bg);
   color: var(--fg);
+  transition: background-color 0.25s ease, color 0.25s ease;
   font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   font-size: 16px;
   line-height: 1.5;

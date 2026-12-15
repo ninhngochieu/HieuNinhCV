@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Fraunces } from "next/font/google";
+import Script from "next/script";
+import ThemeToggle from "../components/ThemeToggle";
 import {
   SITE_URL,
   SITE_NAME,
@@ -53,14 +55,29 @@ export const metadata: Metadata = {
   },
 };
 
+// Runs beforeInteractive (pre-paint) so the stored theme applies without a
+// flash. Key must match ThemeToggle's STORAGE_KEY. Default is dark.
+const themeInitScript =
+  "(function(){try{var t=localStorage.getItem('hieuninhcv-theme');document.documentElement.dataset.theme=t==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();";
+
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}>
-      <body>{children}</body>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable}`}
+    >
+      <body>
+        <Script id="theme-init" strategy="beforeInteractive">
+          {themeInitScript}
+        </Script>
+        <ThemeToggle />
+        {children}
+      </body>
     </html>
   );
 }

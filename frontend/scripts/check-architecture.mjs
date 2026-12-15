@@ -172,6 +172,26 @@ function walkTsx(relDir) {
   }
 }
 
+// R11: theme toggle wiring — pre-paint init in layout + persisted toggle.
+{
+  const layout = readRel('src/app/layout.tsx');
+  for (const needle of ['beforeInteractive', 'hieuninhcv-theme']) {
+    if (!layout.includes(needle)) {
+      failures.push(`R11 theme: src/app/layout.tsx must contain "${needle}" (pre-paint theme init)`);
+    }
+  }
+  const togglePath = 'src/components/ThemeToggle.tsx';
+  let toggle = '';
+  try {
+    toggle = readRel(togglePath);
+  } catch {
+    failures.push(`R11 theme: ${togglePath} must exist (theme toggle component)`);
+  }
+  if (toggle && !toggle.includes('localStorage')) {
+    failures.push(`R11 theme: ${togglePath} must persist the choice via localStorage`);
+  }
+}
+
 if (failures.length > 0) {
   console.error('❌ architecture invalid:');
   for (const f of failures) console.error(`  - ${f}`);
