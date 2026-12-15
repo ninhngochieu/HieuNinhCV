@@ -123,6 +123,9 @@
   border-top: 1px solid var(--line);
 }
 .entry:first-child { border-top: none; padding-top: 0; }
+/* Mirror of first-child: without this the last entry adds 1.5rem below the
+   content, making the gap to the section rule larger than the gap above. */
+.entry:last-child { padding-bottom: 0; }
 
 .entryHead {
   display: flex;
