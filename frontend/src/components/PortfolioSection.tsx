@@ -148,7 +148,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
 
       {/* Contact */}
       <section className={styles.section} aria-labelledby="contact-heading">
-        <h2 className={styles.sectionLabel} id="contact-heading">Connect</h2>
+        <h2 className={`${styles.sectionLabel} ${styles.contactLabel}`} id="contact-heading">Connect</h2>
         <div className={styles.sectionBody}>
           <div className={styles.contactRow}>
             {bio.email && (

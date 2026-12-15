@@ -105,6 +105,13 @@
   padding-top: 0.4rem;
 }
 
+/* Contact row is 46px icons, not a text title: centre the label on the row
+   instead of the title-aligned top padding above. */
+.contactLabel {
+  align-self: center;
+  padding-top: 0;
+}
+
 .sectionBody {
   min-width: 0;
 }
