@@ -46,7 +46,7 @@ if (!data.skills.length) fail('skills must not be empty');
 // Exact-value assertions for source-of-truth contact fields.
 const EXPECTED = {
   phone: '+84329151221',
-  cv_url: 'https://www.topcv.vn/xem-cv/AwlQAQYKBQIMC1cGVwYBDV8IUARSWgFfUwMAUwd147',
+  cv_url: '/cv.pdf',
 };
 if (data.bio.phone !== EXPECTED.phone) {
   fail(`bio.phone must be exactly "${EXPECTED.phone}" (got "${data.bio.phone}")`);

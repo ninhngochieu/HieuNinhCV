@@ -147,6 +147,10 @@ R6–R10 (part of `npm run check` and CI):
   `../hieuninhcv-frontend-deployment.yaml`, `../hieuninhcv-frontend-service.yaml`,
   `../kustomization.yaml`. Changing the cluster is outward-facing —
   confirm with the user first.
+- **CV PDF** — served statically from `frontend/public/cv.pdf` at `/cv.pdf`
+  by this service's nginx (no storage backend, no proxy). `bio.cv_url` in
+  `portfolio.json` is exactly `/cv.pdf`. Updating the CV: replace the file
+  and redeploy (enforced by arch rule R12).
 
 ## 9. Working discipline
 

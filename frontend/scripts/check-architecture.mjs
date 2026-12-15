@@ -192,6 +192,24 @@ function walkTsx(relDir) {
   }
 }
 
+// R12: CV PDF is a static frontend asset — /cv.pdf from public/, no proxying
+// to a storage backend and no storage URL anywhere in the frontend.
+{
+  const data = JSON.parse(readRel('src/data/portfolio.json'));
+  if (data?.bio?.cv_url !== '/cv.pdf') {
+    failures.push(`R12 cv pdf: bio.cv_url must be exactly "/cv.pdf", got "${data?.bio?.cv_url}"`);
+  }
+  try {
+    statSync(join(frontendRoot, 'public/cv.pdf'));
+  } catch {
+    failures.push('R12 cv pdf: frontend/public/cv.pdf must exist');
+  }
+  const nginx = readRel('nginx.conf');
+  if (nginx.includes('proxy_pass')) {
+    failures.push('R12 cv pdf: nginx.conf must not proxy (static export only, no storage backend)');
+  }
+}
+
 if (failures.length > 0) {
   console.error('❌ architecture invalid:');
   for (const f of failures) console.error(`  - ${f}`);
