@@ -6,7 +6,7 @@ import { readFileSync } from 'fs';
 // portfolio.json fails the build instead of shipping broken UI.
 
 interface Portfolio {
-  bio: { name: string; title: string; email: string; [k: string]: unknown };
+  bio: { name: string; title: string; email: string; phone: string; cv_url: string; [k: string]: unknown };
   skills: { name: string; items: string[] }[];
   experience: { company: string; role: string; period: string; startDate: string | null; endDate: string | null; highlights: string[] }[];
   education: { institution: string; degree: string; major: string; period: string }[];
@@ -23,7 +23,8 @@ function fail(msg: string): never {
 const raw = readFileSync('src/data/portfolio.json', 'utf-8');
 let data: Portfolio;
 try {
-  data = JSON.parse(raw);
+  // Boundary cast: shape is verified by the checks below before use.
+  data = JSON.parse(raw) as Portfolio;
 } catch (e) {
   fail(`not valid JSON (${(e as Error).message})`);
 }
@@ -38,7 +39,7 @@ for (const key of REQUIRED) {
   if (key === 'bio' && !isObject(val)) fail(`"${key}" must be an object`);
 }
 
-if (!data.bio?.name || !data.bio?.email) fail('bio.name and bio.email are required');
+if (!data.bio.name || !data.bio.email) fail('bio.name and bio.email are required');
 if (!data.experience.length) fail('experience must not be empty');
 if (!data.skills.length) fail('skills must not be empty');
 
@@ -47,11 +48,11 @@ const EXPECTED = {
   phone: '+84329151221',
   cv_url: 'https://www.topcv.vn/xem-cv/AwlQAQYKBQIMC1cGVwYBDV8IUARSWgFfUwMAUwd147',
 };
-if (data.bio?.phone !== EXPECTED.phone) {
-  fail(`bio.phone must be exactly "${EXPECTED.phone}" (got "${data.bio?.phone}")`);
+if (data.bio.phone !== EXPECTED.phone) {
+  fail(`bio.phone must be exactly "${EXPECTED.phone}" (got "${data.bio.phone}")`);
 }
-if (data.bio?.cv_url !== EXPECTED.cv_url) {
-  fail(`bio.cv_url must be exactly "${EXPECTED.cv_url}" (got "${data.bio?.cv_url}")`);
+if (data.bio.cv_url !== EXPECTED.cv_url) {
+  fail(`bio.cv_url must be exactly "${EXPECTED.cv_url}" (got "${data.bio.cv_url}")`);
 }
 
 // Exact-value assertions for experience start/end dates (source of truth).
@@ -64,10 +65,10 @@ for (const exp of data.experience) {
   const want = EXPECTED_EXP[exp.company];
   if (!want) fail(`unexpected experience company "${exp.company}" — update EXPECTED_EXP`);
   if (exp.startDate !== want.start) {
-    fail(`experience "${exp.company}" startDate must be "${want.start}" (got "${exp.startDate}")`);
+    fail(`experience "${exp.company}" startDate must be "${want.start}" (got "${String(exp.startDate)}")`);
   }
   if (exp.endDate !== want.end) {
-    fail(`experience "${exp.company}" endDate must be ${want.end === null ? 'null (Present)' : `"${want.end}"`} (got "${exp.endDate}")`);
+    fail(`experience "${exp.company}" endDate must be ${want.end === null ? 'null (Present)' : `"${want.end}"`} (got "${String(exp.endDate)}")`);
   }
 }
 

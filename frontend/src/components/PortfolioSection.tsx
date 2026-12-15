@@ -1,8 +1,8 @@
 'use client';
 
 import { Mail, PhoneCall, MessageSquare, ExternalLink } from 'lucide-react';
-import type { PortfolioData, Bio, Skill, Experience, Education, Project } from '../../data/portfolio';
-import styles from '../Portfolio.module.css';
+import type { PortfolioData, Bio, Skill, Experience, Education, Project } from '../data/portfolio';
+import styles from './Portfolio.module.css';
 
 // Custom Brand Icons (Lucide removed brands in recent versions)
 const GithubIcon = ({ size = 22 }: { size?: number }) => (
@@ -42,9 +42,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
   const years =
     today.getFullYear() - start.getFullYear() -
     (today.getMonth() < start.getMonth() || (today.getMonth() === start.getMonth() && today.getDate() < start.getDate()) ? 1 : 0);
-  const summary = (bio.summary ?? '').replace('{YEARS_EXP}', years.toString());
-
-  if (!bio) return <div className={styles.section}>No portfolio data.</div>;
+  const summary = bio.summary.replace('{YEARS_EXP}', years.toString());
 
   return (
     <div>
@@ -74,7 +72,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
                 <div className={styles.entryPeriod}>{exp.period}</div>
               </div>
               <ul className={styles.entryList}>
-                {exp.highlights?.map((item, hi) => (
+                {exp.highlights.map((item, hi) => (
                   <li key={hi}>{item}</li>
                 ))}
               </ul>
@@ -92,7 +90,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
               <div key={skill.name} className={styles.skillGroup}>
                 <h3 className={styles.skillName}>{skill.name}</h3>
                 <div className={styles.chipRow}>
-                  {skill.items?.map(item => (
+                  {skill.items.map(item => (
                     <span key={item} className={styles.chip}>{item}</span>
                   ))}
                 </div>
@@ -138,7 +136,7 @@ export default function PortfolioSection({ initialData }: { initialData: Portfol
                 </div>
                 <p className={styles.projectDesc}>{project.description}</p>
                 <div className={styles.chipRow} style={{ marginTop: 'auto' }}>
-                  {project.techStack?.map(tech => (
+                  {project.techStack.map(tech => (
                     <span key={tech} className={styles.chip}>{tech}</span>
                   ))}
                 </div>

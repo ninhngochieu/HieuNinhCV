@@ -1,3 +1,5 @@
+> **Strict rules first:** read `RULES.md` before editing. Gates (`npm run check` / `npm run build` in `frontend/`) must pass exit 0; content changes update `validate-portfolio.ts` expectations first; image tag = git short SHA, never `:latest`; confirm before production/cluster changes.
+
 <!-- gitnexus:start -->
 # HieuNinhCV — Project Facts
 
@@ -10,7 +12,7 @@ Content served from `frontend/src/data/portfolio.json` (typed in `portfolio.ts`)
 - `npx tsx scripts/validate-portfolio.ts` — validates portfolio.json
 
 **Edit content:** `frontend/src/data/portfolio.json` (schema: `portfolio.ts`).
-**Edit UI:** `frontend/src/app/page.tsx`, `components/PortfolioSection.tsx`, `globals.css`.
+**Edit UI:** `frontend/src/app/page.tsx`, `frontend/src/components/PortfolioSection.tsx`, `frontend/src/app/globals.css`.
 
 **Deploy:** build image from `frontend/Dockerfile` (standalone Next, port 3000);
 pushed to zot registry (`zot:5000/hieuninhcv`) and GHCR via CI. See README.md.

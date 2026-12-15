@@ -1,3 +1,5 @@
+> **Strict rules first:** read `RULES.md` before editing. Gates (`npm run check` / `npm run build` in `frontend/`) must pass exit 0; content changes update `validate-portfolio.ts` expectations first; image tag = git short SHA, never `:latest`; confirm before production/cluster changes.
+
 <!-- gitnexus:start -->
 # GitNexus — Code Intelligence
 

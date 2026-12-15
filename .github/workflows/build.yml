@@ -24,7 +24,10 @@ jobs:
       - run: npx tsc --noEmit
       - run: npm run build
       - name: Validate portfolio data
-        run: npx tsx scripts/validate-portfolio.ts
+        run: npm run validate
+        continue-on-error: false
+      - name: Check architecture (folder structure)
+        run: npm run arch
         continue-on-error: false
 
   push-image:
@@ -43,11 +46,15 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Compute short SHA tag
+        id: sha
+        run: echo "short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
       - name: Build and push
         uses: docker/build-push-action@v6
         with:
           context: frontend
           push: true
+          # Immutable tags only (RULES.md §7): short SHA + full SHA, never :latest.
           tags: |
-            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ steps.sha.outputs.short }}
             ghcr.io/${{ github.repository }}:${{ github.sha }}

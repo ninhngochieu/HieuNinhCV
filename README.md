@@ -19,29 +19,25 @@ npm run dev          # http://localhost:3000
   (schema & types: `frontend/src/data/portfolio.ts`).
   Validate tự động khi build (`npm run build`) và trong CI.
 - **Giao diện**: `frontend/src/app/page.tsx`,
-  `frontend/src/app/components/PortfolioSection.tsx`,
+  `frontend/src/components/PortfolioSection.tsx`,
   `frontend/src/app/globals.css`.
 
 ## Kiểm tra trước khi push
 
+Gate bắt buộc (xem `RULES.md`): lint type-aware + typecheck max-strict + validate dữ liệu phải xanh, và `npm run build` tự chạy lint/typecheck trước khi bundle.
+
 ```bash
-npm run lint && npx tsc --noEmit && npm run build
+npm run check && npm run build
 ```
 
 ## Build & chạy container
 
 ```bash
-docker build -t <registry>/hieuninhcv:latest ./frontend
-docker run -p 3000:3000 <registry>/hieuninhcv:latest
+docker build -t <registry>/hieuninhcv:<short-sha> ./frontend
+docker run -p 3000:3000 <registry>/hieuninhcv:<short-sha>
 # hoặc: docker compose up --build   (port 3000)
 ```
 
 Static export (`output: 'export'`) — nginx serve thư mục `out/` trên port 3000,
 không cần Node runtime.
 
-## Trạng thái
-
-Xem `STATE.md` để biết lịch sử refactor (pivot frontend-only, autoplan reviews).
-
-> Ghi chú: `HieuNinhCV.AppHost/`, `HieuNinhCV.slnx` là tàn dư .NET/Aspire
-> (đã bỏ backend). Chúng không build được và sẽ bị xoá trong tương lai.

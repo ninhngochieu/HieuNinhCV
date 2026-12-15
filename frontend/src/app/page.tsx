@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
-import PortfolioSection from './components/PortfolioSection';
+import PortfolioSection from '../components/PortfolioSection';
 import { getPortfolioData } from '../data/portfolio';
 import styles from './page.module.css';
-import section from './Portfolio.module.css';
+import section from '../components/Portfolio.module.css';
 
 export const metadata: Metadata = {
   title: "Hieu Ninh | .NET Developer Portfolio",
@@ -13,7 +13,7 @@ export default async function Home() {
   const initialData = await getPortfolioData();
 
   return (
-    <div className={`${styles.page} ${section.main}`}>
+    <div className={`${styles.page ?? ''} ${section.main ?? ''}`}>
       <main className={styles.main}>
         <PortfolioSection initialData={initialData} />
 
